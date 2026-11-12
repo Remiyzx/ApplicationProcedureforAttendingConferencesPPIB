@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Procedure for Attending Conferences (PPIB) & 2027 Seminar Calendar</title>
+    <style>
+        :root {
+            --navy-900: #0b1f3a;
+            --navy-800: #132f54;
+            --blue-600: #1d63b8;
+            --blue-500: #2b7de9;
+            --blue-100: #e8f1fc;
+            --teal-600: #0d9488;
+            --teal-100: #ccfbf1;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-50: #fffbeb;
+            --rose-600: #e11d48;
+            --rose-100: #ffe4e6;
+            --purple-600: #7c3aed;
+            --purple-100: #ede9fe;
+            --slate-900: #0f172a;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 16px 32px -8px rgba(11, 31, 58, 0.14);
+            --radius-md: 12px;
+            --radius-lg: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 18px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-700);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Navigation */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--navy-900);
+            font-size: 1rem;
+        }
+
+        .brand-badge {
+            background: var(--navy-900);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--slate-600);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-600);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 55%, #164e87 100%);
+            color: var(--white);
+            padding: 58px 24px 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -80px;
+            top: -80px;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(43, 125, 233, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.4fr 0.6fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 16px;
+            color: #93c5fd;
+        }
+
+        .hero h1 {
+            font-size: 2.35rem;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            max-width: 720px;
+            margin-bottom: 26px;
+            text-wrap: pretty;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 14px 14px;
+        }
+
+        .stat-pill strong {
+            display: block;
+            font-size: 1.18rem;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 2px;
+        }
+
+        .stat-pill span {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            display: block;
+        }
+
+        .hero-graphic {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Mandatory Rule Banner */
+        .mandatory-banner {
+            margin-top: -34px;
+            position: relative;
+            z-index: 10;
+            background: var(--white);
+            border-left: 6px solid var(--amber-500);
+            border-radius: var(--radius-md);
+            padding: 22px 28px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .mandatory-icon {
+            background: var(--amber-50);
+            color: var(--amber-600);
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mandatory-banner h2 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--amber-600);
+            margin-bottom: 4px;
+        }
+
+        .mandatory-banner p {
+            color: var(--slate-900);
+            font-size: 1.02rem;
+            font-weight: 500;
+            text-wrap: pretty;
+        }
+
+        /* Section Styling */
+        section {
+            margin-top: 60px;
+        }
+
+        .section-header {
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .section-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--blue-600);
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            line-height: 1.25;
+        }
+
+        .section-desc {
+            color: var(--slate-600);
+            font-size: 0.96rem;
+            width: 100%;
+            max-width: 100%;
+            margin-top: 6px;
+            text-wrap: pretty;
+        }
+
+        /* Interactive Smart Planner */
+        .planner-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--slate-200);
+            overflow: hidden;
+        }
+
+        .planner-controls {
+            background: var(--slate-100);
+            padding: 26px 28px;
+            border-bottom: 1px solid var(--slate-200);
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .control-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-bottom: 8px;
+        }
+
+        .control-group select,
+        .control-group input[type="date"] {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: var(--white);
+            font-size: 0.95rem;
+            color: var(--slate-900);
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .control-group select:focus,
+        .control-group input[type="date"]:focus {
+            border-color: var(--blue-600);
+            box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.15);
+        }
+
+        .planner-results {
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .timeline-milestones {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .milestone-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .milestone-card.highlight-blue {
+            background: var(--blue-100);
+            border-color: #bfdbfe;
+        }
+
+        .milestone-card.highlight-teal {
+            background: var(--teal-100);
+            border-color: #99f6e4;
+        }
+
+        .milestone-label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--slate-600);
+        }
+
+        .milestone-sub {
+            font-size: 0.88rem;
+            color: var(--slate-600);
+            margin-top: 3px;
+        }
+
+        .milestone-value {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            text-align: right;
+        }
+
+        .checklist-panel {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .checklist-panel h3 {
+            font-size: 1.05rem;
+            color: var(--navy-900);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .checklist-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checklist-items li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.94rem;
+            color: var(--slate-700);
+            background: var(--white);
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--slate-200);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .checklist-items li:hover {
+            background: #f1f5f9;
+        }
+
+        .checklist-items input[type="checkbox"] {
+            margin-top: 4px;
+            accent-color: var(--blue-600);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .checklist-items li.checked span {
+            text-decoration: line-through;
+            color: var(--slate-400);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--slate-200);
+            background: var(--white);
+            color: var(--slate-600);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--blue-600);
+            color: var(--blue-600);
+        }
+
+        .tab-btn.active {
+            background: var(--navy-900);
+            color: var(--white);
+            border-color: var(--navy-900);
+        }
+
+        /* 4 Category Cards Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .cat-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--slate-200);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cat-card.hidden {
+            display: none;
+        }
+
+        .cat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+        }
+
+        .cat-card.theme-blue::before { background: var(--blue-600); }
+        .cat-card.theme-purple::before { background: var(--purple-600); }
+        .cat-card.theme-teal::before { background: var(--teal-600); }
+        .cat-card.theme-slate::before { background: var(--slate-600); }
+
+        .cat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .cat-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-blue .cat-badge { background: var(--blue-100); color: var(--blue-600); }
+        .theme-purple .cat-badge { background: var(--purple-100); color: var(--purple-600); }
+        .theme-teal .cat-badge { background: var(--teal-100); color: var(--teal-600); }
+        .theme-slate .cat-badge { background: var(--slate-100); color: var(--slate-700); }
+
+        .cat-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-top: 8px;
+        }
+
+        .cat-block {
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--slate-200);
+        }
+
+        .cat-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .cat-block-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--slate-400);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .deadline-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .d-pill {
+            background: var(--amber-50);
+            border: 1px solid #fde68a;
+            color: #92400e;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .cat-list {
+            padding-left: 20px;
+            font-size: 0.95rem;
+            color: var(--slate-700);
+        }
+
+        .cat-list li {
+            margin-bottom: 6px;
+        }
+
+        .eval-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .eval-seminar {
+            background: var(--blue-100);
+            color: var(--navy-800);
+        }
+
+        .eval-exempt {
+            background: var(--teal-100);
+            color: #065f46;
+        }
+
+        /* 6-Step Visual Workflow */
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .step-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--slate-200);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .step-num {
+            background: var(--navy-900);
+            color: var(--white);
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+
+        .step-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--blue-100);
+            color: var(--blue-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            margin-bottom: 12px;
+        }
+
+        .step-card ul {
+            padding-left: 18px;
+            font-size: 0.93rem;
+            color: var(--slate-700);
+        }
+
+        .step-card li {
+            margin-bottom: 8px;
+        }
+
+        .sub-heading {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--blue-600);
+            margin: 12px 0 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .email-chip {
+            display: inline-block;
+            background: var(--blue-100);
+            color: var(--blue-600);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .branch-box {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .branch-item {
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .branch-funded {
+            background: #eff6ff;
+            border-left: 4px solid var(--blue-600);
+        }
+
+        .branch-nonfunded {
+            background: #f0fdfa;
+            border-left: 4px solid var(--teal-600);
+        }
+
+        /* 2027 Calendar Section */
+        .calendar-wrapper {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--slate-200);
+        }
+
+        .calendar-legend {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .legend-items {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.94rem;
+            font-weight: 600;
+        }
+
+        .legend-dot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2.5px solid var(--rose-600);
+            background: var(--rose-100);
+            color: var(--rose-600);
+            font-weight: 800;
+            font-size: 0.82rem;
+            margin-right: 8px;
+        }
+
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .month-card {
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .month-header {
+            background: var(--navy-900);
+            color: var(--white);
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-header span.session-count {
+            font-size: 0.74rem;
+            color: #93c5fd;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: var(--slate-100);
+            text-align: center;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--slate-600);
+            padding: 7px 4px;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            padding: 10px 6px;
+            gap: 4px;
+            text-align: center;
+        }
+
+        .day-cell {
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.84rem;
+            color: var(--slate-700);
+            border-radius: 50%;
+            font-weight: 500;
+        }
+
+        .day-cell.empty {
+            visibility: hidden;
+        }
+
+        .day-cell.seminar-day {
+            border: 2px solid var(--rose-600);
+            background: var(--rose-100);
+            color: var(--rose-600);
+            font-weight: 800;
+            position: relative;
+            cursor: default;
+            box-shadow: 0 2px 5px rgba(225, 29, 72, 0.2);
+        }
+
+        .month-footer {
+            background: var(--slate-50);
+            border-top: 1px solid var(--slate-200);
+            padding: 9px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--rose-600);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 68px;
+            background: var(--navy-900);
+            color: #94a3b8;
+            padding: 36px 24px;
+            text-align: center;
+            font-size: 0.92rem;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+
+        /* Responsive */
+        @media (max-width: 1120px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+            .hero-graphic {
+                display: none;
+            }
+            .months-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            html {
+                font-size: 17px;
+            }
+            .hero h1 {
+                font-size: 1.85rem;
+            }
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .planner-controls,
+            .planner-results,
+            .category-grid,
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+            .months-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            .months-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-badge">UMS · PPIB</span>
+                <span>Conference Application Portal</span>
+            </div>
+            <div class="nav-links">
+                <a href="#planner">Smart Planner</a>
+                <a href="#categories">Application Types</a>
+                <a href="#procedure">6-Step Procedure</a>
+                <a href="#calendar-2027">2027 Seminar Calendar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-eyebrow">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    CENTRE FOR THE PROMOTION OF KNOWLEDGE AND LANGUAGE LEARNING (PPIB)
+                </div>
+                <h1>Application Procedure for Attending Conferences</h1>
+                <p class="subtitle">A unified visual guide covering eligibility tracks, required SMPPPI Form CR5 documentation, the six-step approval workflow, and the official 2027 Biweekly Seminar calendar.</p>
+                <div class="hero-stats">
+                    <div class="stat-pill">
+                        <strong>1.5 Months</strong>
+                        <span>Domestic Lead Time</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>3 Months</strong>
+                        <span>International Lead Time</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>6 Steps</strong>
+                        <span>SMPPPI &amp; CR5 Workflow</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>26 Fridays</strong>
+                        <span>2027 Seminar Sessions</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Vector Academic Illustration -->
+            <div class="hero-graphic" aria-hidden="true">
+                <svg width="290" height="230" viewBox="0 0 290 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="250" height="190" rx="20" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+                    <circle cx="88" cy="88" r="36" fill="rgba(43,125,233,0.25)" stroke="#60a5fa" stroke-width="2"/>
+                    <ellipse cx="88" cy="88" rx="16" ry="36" stroke="#93c5fd" stroke-width="1.5"/>
+                    <line x1="52" y1="88" x2="124" y2="88" stroke="#93c5fd" stroke-width="1.5"/>
+                    <rect x="148" y="45" width="94" height="114" rx="12" fill="#ffffff" fill-opacity="0.95"/>
+                    <rect x="162" y="62" width="44" height="8" rx="4" fill="#1d63b8"/>
+                    <rect x="162" y="78" width="66" height="6" rx="3" fill="#cbd5e1"/>
+                    <rect x="162" y="90" width="58" height="6" rx="3" fill="#cbd5e1"/>
+                    <rect x="162" y="102" width="62" height="6" rx="3" fill="#cbd5e1"/>
+                    <circle cx="226" cy="144" r="18" fill="#0d9488"/>
+                    <path d="M219 144L224 149L234 139" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="44" y="146" width="136" height="42" rx="10" fill="rgba(15,23,42,0.75)" stroke="rgba(255,255,255,0.2)"/>
+                    <circle cx="66" cy="167" r="9" fill="#e11d48"/>
+                    <rect x="84" y="159" width="76" height="6" rx="3" fill="#f8fafc"/>
+                    <rect x="84" y="170" width="52" height="5" rx="2.5" fill="#94a3b8"/>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Mandatory Rule Callout -->
+        <div class="mandatory-banner" role="alert">
+            <div class="mandatory-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div>
+                <h2>Mandatory Rule for All Academic Staff</h2>
+                <p>All academic staff who wish to attend a conference, whether or not they are applying for financial assistance, must submit an application through the <strong>SMPPPI system</strong> <em>before</em> attending the conference.</p>
+            </div>
+        </div>
+
+        <!-- Section 1: Interactive Smart Application Planner -->
+        <section id="planner">
+            <div class="section-header">
+                <div class="section-header-top">
+                    <div>
+                        <span class="section-tag">Interactive Tool</span>
+                        <h2 class="section-title">Smart Deadline &amp; Checklist Planner</h2>
+                    </div>
+                </div>
+                <p class="section-desc">Select your application category and target conference date to automatically calculate your SMPPPI submission deadline, matching 2027 Biweekly Seminar dates, and required documents.</p>
+            </div>
+
+            <div class="planner-box">
+                <div class="planner-controls">
+                    <div class="control-group">
+                        <label for="calc-category">1. Select Your Application Category</label>
+                        <select id="calc-category" onchange="updatePlanner()">
+                            <option value="ppib-dom">1. With Financial Assistance: PPIB (Domestic)</option>
+                            <option value="ppib-int">2. With Financial Assistance: PPIB (International)</option>
+                            <option value="grant-dom">3a. With Financial Assistance: Research Grant (Domestic)</option>
+                            <option value="grant-int">3b. With Financial Assistance: Research Grant (International)</option>
+                            <option value="non-dom">4a. Without Financial Assistance / Non-Funded (Domestic)</option>
+                            <option value="non-int">4b. Without Financial Assistance / Non-Funded (International)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="calc-date">2. Select Target Conference Date</label>
+                        <input type="date" id="calc-date" value="2027-07-15" onchange="updatePlanner()">
+                    </div>
+                </div>
+
+                <div class="planner-results">
+                    <div class="timeline-milestones">
+                        <div class="milestone-card highlight-blue">
+                            <div>
+                                <div class="milestone-label">Latest SMPPPI Submission Date</div>
+                                <div class="milestone-sub" id="res-lead-desc">At least 1.5 months before conference</div>
+                            </div>
+                            <div class="milestone-value" id="res-submit-date">—</div>
+                        </div>
+
+                        <div class="milestone-card" id="res-seminar-card">
+                            <div>
+                                <div class="milestone-label">Evaluation / Biweekly Seminar</div>
+                                <div class="milestone-sub" id="res-seminar-desc">Recommended 2027 Friday slots prior to conference</div>
+                            </div>
+                            <div class="milestone-value" id="res-seminar-dates">—</div>
+                        </div>
+
+                        <div class="milestone-card highlight-teal">
+                            <div>
+                                <div class="milestone-label">Post-Conference Report Deadline</div>
+                                <div class="milestone-sub">Within 1 month from date of return in SMPPPI</div>
+                            </div>
+                            <div class="milestone-value" id="res-report-date">—</div>
+                        </div>
+                    </div>
+
+                    <div class="checklist-panel">
+                        <h3>
+                            <span>Required Document Checklist</span>
+                            <span style="font-size: 0.8rem; color: var(--blue-600); font-weight: 600;">Click items to check off</span>
+                        </h3>
+                        <ul class="checklist-items" id="res-checklist">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Application Type & Checklist Cards -->
+        <section id="categories">
+            <div class="section-header">
+                <div class="section-header-top">
+                    <div>
+                        <span class="section-tag">Eligibility &amp; Requirements</span>
+                        <h2 class="section-title">Application Types &amp; Checklist</h2>
+                    </div>
+                    <div class="filter-tabs" role="tablist">
+                        <button class="tab-btn active" onclick="filterCards('all', this)">All Tracks (4)</button>
+                        <button class="tab-btn" onclick="filterCards('ppib', this)">PPIB Funded</button>
+                        <button class="tab-btn" onclick="filterCards('grant', this)">Research Grant</button>
+                        <button class="tab-btn" onclick="filterCards('nonfunded', this)">Non-Funded</button>
+                    </div>
+                </div>
+                <p class="section-desc">Compare submission lead times, funding conditions, additional forms, and evaluation methods across all four application tracks.</p>
+            </div>
+
+            <div class="category-grid">
+                <!-- Card 1 -->
+                <article class="cat-card theme-blue" data-group="ppib">
+                    <div>
+                        <div class="cat-header">
+                            <div>
+                                <span class="cat-badge">Track 01 · PPIB Funded</span>
+                                <h3 class="cat-title">With Financial Assistance: PPIB (Domestic)</h3>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Submission Deadline</div>
+                            <div class="deadline-pills">
+                                <span class="d-pill">At least 1.5 months before the conference</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Eligibility &amp; Key Conditions</div>
+                            <ul class="cat-list">
+                                <li>Limited to <strong>1 time per year</strong>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Additional Documents Required (Beyond Core Documents)</div>
+                            <ul class="cat-list">
+                                <li>Economy / cheapest travel fare quotation <em>(if applicable)</em>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cat-block">
+                        <div class="cat-block-label">Evaluation Method</div>
+                        <div class="eval-box eval-seminar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            Biweekly Seminar presentation (assessed by 2 evaluators)
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="cat-card theme-purple" data-group="ppib">
+                    <div>
+                        <div class="cat-header">
+                            <div>
+                                <span class="cat-badge">Track 02 · PPIB Funded</span>
+                                <h3 class="cat-title">With Financial Assistance: PPIB (International)</h3>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Submission Deadline</div>
+                            <div class="deadline-pills">
+                                <span class="d-pill">At least 3 months before the conference</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Eligibility &amp; Key Conditions</div>
+                            <ul class="cat-list">
+                                <li>Limited to <strong>1 time per year</strong>.</li>
+                                <li>Funding is <strong>strictly limited</strong> to applicants with publications <strong>related to their research projects</strong>.</li>
+                                <li>Presenters attending <strong>unrecognized conferences</strong> are <strong>not eligible</strong> to publish in the conference proceedings.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Additional Documents Required (Beyond Core Documents)</div>
+                            <ul class="cat-list">
+                                <li>Economy / cheapest flight fare quotation</li>
+                                <li><strong>Form LN1</strong> with attachments</li>
+                                <li><strong>Form KPT</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cat-block">
+                        <div class="cat-block-label">Evaluation Method</div>
+                        <div class="eval-box eval-seminar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            Biweekly Seminar presentation (assessed by 2 evaluators)
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="cat-card theme-teal" data-group="grant">
+                    <div>
+                        <div class="cat-header">
+                            <div>
+                                <span class="cat-badge">Track 03 · Research Grant</span>
+                                <h3 class="cat-title">With Financial Assistance: Research Grant (Domestic &amp; International)</h3>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Submission Deadline</div>
+                            <div class="deadline-pills">
+                                <span class="d-pill">At least 1.5 months (Domestic)</span>
+                                <span class="d-pill">At least 3 months (International)</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Eligibility &amp; Key Conditions</div>
+                            <ul class="cat-list">
+                                <li>Must present research findings <strong>from the project grant</strong>.</li>
+                                <li>Conference topic must be <strong>related to the project grant</strong>.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Additional Documents Required (Beyond Core Documents)</div>
+                            <ul class="cat-list">
+                                <li>Economy / cheapest flight fare quotation <em>(if applicable)</em></li>
+                                <li><strong>Form LN1</strong> with attachments <em>(if overseas)</em></li>
+                                <li><strong>Form KPT</strong> <em>(if overseas)</em></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cat-block">
+                        <div class="cat-block-label">Evaluation Method</div>
+                        <div class="eval-box eval-seminar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                            Biweekly Seminar presentation (assessed by 2 evaluators)
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="cat-card theme-slate" data-group="nonfunded">
+                    <div>
+                        <div class="cat-header">
+                            <div>
+                                <span class="cat-badge">Track 04 · Self / Non-Funded</span>
+                                <h3 class="cat-title">Without Financial Assistance (Non-Funded)</h3>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Submission Deadline</div>
+                            <div class="deadline-pills">
+                                <span class="d-pill">At least 1.5 months (Domestic)</span>
+                                <span class="d-pill">At least 3 months (International)</span>
+                            </div>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Eligibility &amp; Key Conditions</div>
+                            <ul class="cat-list">
+                                <li><strong>All academic staff</strong> are eligible to apply.</li>
+                            </ul>
+                        </div>
+
+                        <div class="cat-block">
+                            <div class="cat-block-label">Additional Documents Required (Beyond Core Documents)</div>
+                            <ul class="cat-list">
+                                <li><strong>Form LN1</strong> with attachments <em>(if overseas)</em></li>
+                                <li><strong>Form KPT</strong> <em>(if overseas)</em></li>
+                                <li><em>(No fare quotation required)</em></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cat-block">
+                        <div class="cat-block-label">Evaluation Method</div>
+                        <div class="eval-box eval-exempt">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            By circulation only (exempt from Biweekly Seminar)
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 3: Six-Step Application Procedure -->
+        <section id="procedure">
+            <div class="section-header">
+                <div class="section-header-top">
+                    <div>
+                        <span class="section-tag">Step-by-Step Workflow</span>
+                        <h2 class="section-title">Six-Step Application Procedure</h2>
+                    </div>
+                </div>
+                <p class="section-desc">Follow these six sequential steps from initial Form CR5 entry in SMPPPI to post-conference reporting.</p>
+            </div>
+
+            <div class="workflow-grid">
+                <!-- Step 1 -->
+                <div class="step-card">
+                    <div class="step-top">
+                        <span class="step-num">STEP 01</span>
+                        <div class="step-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                        </div>
+                    </div>
+                    <h3>Fill in Form CR5 in the SMPPPI System</h3>
+                    <div class="sub-heading">Core Supporting Documents (All Applicants)</div>
+                    <ul>
+                        <li>Full paper</li>
+                        <li>Conference brochure with full program schedule</li>
+                        <li>Acceptance letter for abstract/full paper from the organizer</li>
+                    </ul>
+                    <div class="sub-heading">Category-Specific Documents</div>
+                    <ul>
+                        <li>Economy/cheapest flight fare quotation <em>(if applicable for funded applicants)</em></li>
+                        <li>Form LN1 with attachments &amp; Form KPT <em>(for overseas travel)</em></li>
+                    </ul>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card">
+                    <div class="step-top">
+                        <span class="step-num">STEP 02</span>
+                        <div class="step-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                    </div>
+                    <h3>Submit CR5 Form &amp; Documents to Secretariat</h3>
+                    <ul>
+                        <li>Email the downloaded <strong>CR5 form</strong> and all related documents to the Secretariat at <span class="email-chip">jkpikk@ums.edu.my</span>.</li>
+                        <li>Propose <strong>two (2) evaluators</strong> to assess your paper and presentation.</li>
+                        <li>Choose a date to present at the <strong>Biweekly Seminar</strong> based on the provided schedule <em>(skip date selection if applying Without Financial Assistance)</em>.</li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card">
+                    <div class="step-top">
+                        <span class="step-num">STEP 03</span>
+                        <div class="step-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        </div>
+                    </div>
+                    <h3>Paper Evaluation / Biweekly Seminar Presentation</h3>
+                    <div class="branch-box">
+                        <div class="branch-item branch-funded">
+                            <strong>Funded Applications:</strong><br>
+                            Present your paper on your scheduled Biweekly Seminar date; both evaluators will assess your paper and presentation.
+                        </div>
+                        <div class="branch-item branch-nonfunded">
+                            <strong>Non-Funded Applications:</strong><br>
+                            <strong>Exempt from presenting</strong> — both evaluators will assess your paper by circulation only.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card">
+                    <div class="step-top">
+                        <span class="step-num">STEP 04</span>
+                        <div class="step-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </div>
+                    </div>
+                    <h3>Check Application Result in SMPPPI</h3>
+                    <ul>
+                        <li>Log in to the <strong>SMPPPI system</strong> to monitor and check your application approval status.</li>
+                    </ul>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-card">
+                    <div class="step-top">
+                        <span class="step-num">STEP 05</span>
+                        <div class="step-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                    </div>
+                    <h3>Receive Approval &amp; Attend the Conference</h3>
+                    <ul>
+                        <li>Once official approval is granted, proceed to attend and present at the conference.</li>
+                    </ul>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step-card">
+                    <div class="step-top">
+                        <span class="step-num">STEP 06</span>
+                        <div class="step-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        </div>
+                    </div>
+                    <h3>Submit Post-Conference Report in SMPPPI</h3>
+                    <ul>
+                        <li><strong>Deadline:</strong> Within <strong>one (1) month</strong> from the date you return from the conference.</li>
+                        <li><strong>Required Uploads:</strong> Complete the post-conference report in SMPPPI and upload <strong>proof of attendance/conference report</strong> together with your <strong>certificate as a presenter</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: 2027 Biweekly Seminar Calendar (100% English) -->
+        <section id="calendar-2027">
+            <div class="section-header">
+                <div class="section-header-top">
+                    <div>
+                        <span class="section-tag">Official 2027 Schedule</span>
+                        <h2 class="section-title">Calendar of Biweekly Seminar PPIB 2027</h2>
+                    </div>
+                </div>
+                <p class="section-desc">All scheduled sessions fall on Fridays. Funded applicants should select an available date below when submitting Form CR5 to the Secretariat.</p>
+            </div>
+
+            <div class="calendar-wrapper">
+                <div class="calendar-legend">
+                    <div class="legend-items">
+                        <span><span class="legend-dot">8</span> Circled Dates = Scheduled Biweekly Seminar (Fridays)</span>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--slate-600); font-weight: 600;">
+                        Total Sessions in 2027: <strong style="color: var(--navy-900);">26 Fridays</strong>
+                    </div>
+                </div>
+
+                <div class="months-grid" id="months-container">
+                    <!-- 12 Visual Mini-Calendars Generated Cleanly in English by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><strong>Centre for the Promotion of Knowledge and Language Learning (PPIB) · Universiti Malaysia Sabah (UMS)</strong></p>
+        <p style="margin-top: 6px;">Secretariat Contact: <strong>jkpikk@ums.edu.my</strong> · System Portal: <strong>SMPPPI (Form CR5)</strong></p>
+    </footer>
+
+    <script>
+        // Official 2027 Biweekly Seminar Dates (Full English)
+        const seminarSchedule2027 = [
+            { monthIndex: 0, en: "January", shortEn: "JAN", days: [8, 22] },
+            { monthIndex: 1, en: "February", shortEn: "FEB", days: [5, 19] },
+            { monthIndex: 2, en: "March", shortEn: "MAR", days: [5, 19] },
+            { monthIndex: 3, en: "April", shortEn: "APR", days: [2, 16, 30] },
+            { monthIndex: 4, en: "May", shortEn: "MAY", days: [14, 28] },
+            { monthIndex: 5, en: "June", shortEn: "JUN", days: [11, 25] },
+            { monthIndex: 6, en: "July", shortEn: "JUL", days: [9, 23] },
+            { monthIndex: 7, en: "August", shortEn: "AUG", days: [6, 20] },
+            { monthIndex: 8, en: "September", shortEn: "SEP", days: [3, 17] },
+            { monthIndex: 9, en: "October", shortEn: "OCT", days: [1, 15, 29] },
+            { monthIndex: 10, en: "November", shortEn: "NOV", days: [12, 26] },
+            { monthIndex: 11, en: "December", shortEn: "DEC", days: [10, 31] }
+        ];
+
+        // Build flat list of Date objects for 2027 seminars
+        const allSeminarDates2027 = [];
+        seminarSchedule2027.forEach(m => {
+            m.days.forEach(d => {
+                allSeminarDates2027.push(new Date(2027, m.monthIndex, d));
+            });
+        });
+
+        // Render 12-month visual calendar grid in pure English
+        function renderCalendar2027() {
+            const container = document.getElementById("months-container");
+            const dayHeaders = ["S", "M", "T", "W", "T", "F", "S"];
+
+            seminarSchedule2027.forEach(m => {
+                const firstDay = new Date(2027, m.monthIndex, 1).getDay();
+                const daysInMonth = new Date(2027, m.monthIndex + 1, 0).getDate();
+
+                const card = document.createElement("div");
+                card.className = "month-card";
+
+                let html = `
+                    <div class="month-header">
+                        <span>${m.en.toUpperCase()}</span>
+                        <span class="session-count">${m.days.length} Sessions</span>
+                    </div>
+                    <div class="weekdays">
+                        ${dayHeaders.map(d => `<div>${d}</div>`).join("")}
+                    </div>
+                    <div class="days-grid">
+                `;
+
+                for (let i = 0; i < firstDay; i++) {
+                    html += `<div class="day-cell empty"></div>`;
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const isSeminar = m.days.includes(day);
+                    if (isSeminar) {
+                        html += `<div class="day-cell seminar-day" title="Biweekly Seminar: ${day} ${m.en} 2027">${day}</div>`;
+                    } else {
+                        html += `<div class="day-cell">${day}</div>`;
+                    }
+                }
+
+                const formattedDates = m.days.map(d => `${d} ${m.shortEn}`).join(" · ");
+                html += `
+                    </div>
+                    <div class="month-footer">${formattedDates}</div>
+                `;
+
+                card.innerHTML = html;
+                container.appendChild(card);
+            });
+        }
+
+        // Category Filter for Cards
+        function filterCards(group, btn) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            document.querySelectorAll(".cat-card").forEach(card => {
+                if (group === "all" || card.dataset.group === group) {
+                    card.classList.remove("hidden");
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+        }
+
+        // Format Date Helper
+        function formatNiceDate(dateObj) {
+            return dateObj.toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+        }
+
+        // Smart Application Planner Logic
+        function updatePlanner() {
+            const category = document.getElementById("calc-category").value;
+            const dateInput = document.getElementById("calc-date").value;
+            if (!dateInput) return;
+
+            const [y, m, d] = dateInput.split("-").map(Number);
+            const confDate = new Date(y, m - 1, d);
+
+            const isInternational = category.endsWith("-int");
+            const isNonFunded = category.startsWith("non-");
+
+            // Calculate submission deadline (45 days for 1.5 months, 3 months for international)
+            const submitDate = new Date(confDate);
+            if (isInternational) {
+                submitDate.setMonth(submitDate.getMonth() - 3);
+                document.getElementById("res-lead-desc").textContent = "At least 3 months before conference (International)";
+            } else {
+                submitDate.setDate(submitDate.getDate() - 45);
+                document.getElementById("res-lead-desc").textContent = "At least 1.5 months before conference (Domestic)";
+            }
+            document.getElementById("res-submit-date").textContent = formatNiceDate(submitDate);
+
+            // Calculate post-conference report deadline (+1 month)
+            const reportDate = new Date(confDate);
+            reportDate.setMonth(reportDate.getMonth() + 1);
+            document.getElementById("res-report-date").textContent = formatNiceDate(reportDate);
+
+            // Seminar evaluation logic
+            const seminarCard = document.getElementById("res-seminar-card");
+            const seminarDesc = document.getElementById("res-seminar-desc");
+            const seminarVal = document.getElementById("res-seminar-dates");
+
+            if (isNonFunded) {
+                seminarCard.className = "milestone-card highlight-teal";
+                seminarDesc.textContent = "Exempt from Biweekly Seminar presentation";
+                seminarVal.textContent = "By Circulation Only";
+            } else {
+                seminarCard.className = "milestone-card";
+                const priorSeminars = allSeminarDates2027.filter(s => s < confDate);
+                if (priorSeminars.length > 0 && confDate.getFullYear() === 2027) {
+                    const suggested = priorSeminars.slice(-2).map(formatNiceDate).join(" or ");
+                    seminarDesc.textContent = "Latest 2027 Friday slots prior to conference";
+                    seminarVal.textContent = suggested;
+                } else {
+                    seminarDesc.textContent = "Select a Friday slot from the 2027 Seminar Calendar before travel";
+                    seminarVal.textContent = "Required (2 Evaluators)";
+                }
+            }
+
+            // Build Dynamic Document Checklist
+            const checklist = [
+                "Form CR5 completed in SMPPPI & emailed to jkpikk@ums.edu.my",
+                "Full conference paper",
+                "Conference brochure with full program schedule",
+                "Acceptance letter for abstract / full paper from organizer",
+                "Nomination of two (2) evaluators"
+            ];
+
+            if (!isNonFunded) {
+                checklist.push("Economy / cheapest flight or travel fare quotation (if applicable)");
+                checklist.push("Selected Biweekly Seminar presentation date");
+            }
+
+            if (isInternational) {
+                checklist.push("Form LN1 along with supporting attachments");
+                checklist.push("Form KPT (overseas travel approval)");
+            }
+
+            if (category === "ppib-int") {
+                checklist.push("Proof of publication related to your research project");
+            }
+
+            if (category.startsWith("grant-")) {
+                checklist.push("Verification that paper presents findings from the project grant");
+            }
+
+            const listEl = document.getElementById("res-checklist");
+            listEl.innerHTML = checklist.map(item => `
+                <li onclick="this.classList.toggle('checked'); const cb = this.querySelector('input'); cb.checked = !cb.checked;">
+                    <input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked');">
+                    <span>${item}</span>
+                </li>
+            `).join("");
+        }
+
+        // Initialize on load
+        renderCalendar2027();
+        updatePlanner();
+    </script>
+</body>
+</html>
