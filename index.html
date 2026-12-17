@@ -65,7 +65,7 @@
         }
 
         .topbar-inner {
-            max-width: 1280px;
+            max-width: 1440px;
             margin: 0 auto;
             padding: 14px 24px;
             display: flex;
@@ -133,7 +133,7 @@
         }
 
         .hero-inner {
-            max-width: 1280px;
+            max-width: 1440px;
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1.4fr 0.6fr;
@@ -207,7 +207,7 @@
 
         /* Container */
         .container {
-            max-width: 1280px;
+            max-width: 1440px;
             margin: 0 auto;
             padding: 0 24px;
         }
@@ -456,6 +456,27 @@
             color: var(--slate-400);
         }
 
+        .checklist-group-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--blue-600);
+            margin: 14px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .checklist-group-title:first-of-type {
+            margin-top: 4px;
+        }
+
+        .checklist-group-title.email-group {
+            color: var(--teal-600);
+            margin-top: 18px;
+        }
+
         /* Filter Tabs */
         .filter-tabs {
             display: flex;
@@ -486,11 +507,11 @@
             border-color: var(--navy-900);
         }
 
-        /* 4 Category Cards Grid */
+        /* 4 Category Cards Grid (4 columns side-by-side) */
         .category-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
         }
 
         .cat-card {
@@ -498,7 +519,7 @@
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-md);
             border: 1px solid var(--slate-200);
-            padding: 28px;
+            padding: 22px 20px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -539,7 +560,7 @@
         }
 
         .cat-badge {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 6px;
@@ -553,15 +574,16 @@
         .theme-slate .cat-badge { background: var(--slate-100); color: var(--slate-700); }
 
         .cat-title {
-            font-size: 1.25rem;
+            font-size: 1.08rem;
+            line-height: 1.35;
             font-weight: 800;
             color: var(--navy-900);
             margin-top: 8px;
         }
 
         .cat-block {
-            margin-bottom: 18px;
-            padding-bottom: 16px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
             border-bottom: 1px dashed var(--slate-200);
         }
 
@@ -572,7 +594,7 @@
         }
 
         .cat-block-label {
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -594,14 +616,14 @@
             border: 1px solid #fde68a;
             color: #92400e;
             font-weight: 700;
-            font-size: 0.9rem;
-            padding: 6px 12px;
+            font-size: 0.85rem;
+            padding: 6px 10px;
             border-radius: 8px;
         }
 
         .cat-list {
-            padding-left: 20px;
-            font-size: 0.95rem;
+            padding-left: 18px;
+            font-size: 0.9rem;
             color: var(--slate-700);
         }
 
@@ -613,10 +635,11 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 14px;
+            padding: 12px 12px;
             border-radius: 10px;
-            font-size: 0.92rem;
+            font-size: 0.86rem;
             font-weight: 600;
+            line-height: 1.4;
         }
 
         .eval-seminar {
@@ -885,6 +908,12 @@
         }
 
         /* Responsive */
+        @media (max-width: 1200px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
         @media (max-width: 1120px) {
             .hero-inner {
                 grid-template-columns: 1fr;
@@ -912,12 +941,17 @@
             }
             .planner-controls,
             .planner-results,
-            .category-grid,
             .workflow-grid {
                 grid-template-columns: 1fr;
             }
             .months-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .category-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -1075,7 +1109,18 @@
                             <span>Required Document Checklist</span>
                             <span style="font-size: 0.8rem; color: var(--blue-600); font-weight: 600;">Click items to check off</span>
                         </h3>
-                        <ul class="checklist-items" id="res-checklist">
+                        <div class="checklist-group-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                            1. Upload to SMPPPI System (Form CR5)
+                        </div>
+                        <ul class="checklist-items" id="res-checklist-smpppi">
+                            <!-- Populated by JS -->
+                        </ul>
+                        <div class="checklist-group-title email-group">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            2. Email to Secretariat (jkpikk@ums.edu.my)
+                        </div>
+                        <ul class="checklist-items" id="res-checklist-email">
                             <!-- Populated by JS -->
                         </ul>
                     </div>
@@ -1576,40 +1621,52 @@
                 }
             }
 
-            // Build Dynamic Document Checklist
-            const checklist = [
-                "Form CR5 completed in SMPPPI & emailed to jkpikk@ums.edu.my",
+            // Build Categorized Document Checklists
+            const smpppiList = [
+                "Form CR5 filled in within the SMPPPI system",
                 "Full conference paper",
                 "Conference brochure with full program schedule",
-                "Acceptance letter for abstract / full paper from organizer",
+                "Acceptance letter for abstract / full paper from organizer"
+            ];
+
+            const emailList = [
+                "Downloaded Form CR5 (PDF)",
+                "Full paper, conference brochure & acceptance letter",
                 "Nomination of two (2) evaluators"
             ];
 
             if (!isNonFunded) {
-                checklist.push("Economy / cheapest flight or travel fare quotation (if applicable)");
-                checklist.push("Selected Biweekly Seminar presentation date");
+                smpppiList.push("Economy / cheapest flight or travel fare quotation (if applicable)");
+                emailList.push("Economy / cheapest flight or travel fare quotation (if applicable)");
+                emailList.push("Selected Biweekly Seminar presentation date (from 2027 schedule)");
             }
 
             if (isInternational) {
-                checklist.push("Form LN1 along with supporting attachments");
-                checklist.push("Form KPT (overseas travel approval)");
+                smpppiList.push("Form LN1 along with supporting attachments");
+                smpppiList.push("Form KPT (overseas travel approval)");
+                emailList.push("Form LN1 with attachments & Form KPT");
             }
 
             if (category === "ppib-int") {
-                checklist.push("Proof of publication related to your research project");
+                smpppiList.push("Proof of publication related to your research project");
             }
 
             if (category.startsWith("grant-")) {
-                checklist.push("Verification that paper presents findings from the project grant");
+                smpppiList.push("Verification that paper presents findings from the project grant");
             }
 
-            const listEl = document.getElementById("res-checklist");
-            listEl.innerHTML = checklist.map(item => `
-                <li onclick="this.classList.toggle('checked'); const cb = this.querySelector('input'); cb.checked = !cb.checked;">
-                    <input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked');">
-                    <span>${item}</span>
-                </li>
-            `).join("");
+            const renderChecklist = (items, elementId) => {
+                const el = document.getElementById(elementId);
+                el.innerHTML = items.map(item => `
+                    <li onclick="this.classList.toggle('checked'); const cb = this.querySelector('input'); cb.checked = !cb.checked;">
+                        <input type="checkbox" onclick="event.stopPropagation(); this.parentElement.classList.toggle('checked');">
+                        <span>${item}</span>
+                    </li>
+                `).join("");
+            };
+
+            renderChecklist(smpppiList, "res-checklist-smpppi");
+            renderChecklist(emailList, "res-checklist-email");
         }
 
         // Initialize on load
